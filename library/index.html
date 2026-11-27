@@ -16,14 +16,16 @@
     </header>
 
     <dialog id="book-dialog">
-      <form action="" method="get" class="book-form">
+      <form novalidate action="" method="get" class="book-form">
         <div class="form-row">
           <label for="bookTitle">Title</label>
           <input id="bookTitle" name="bookTitle" type="text" required />
+          <span class="error" id="book-title-error" aria-live="polite"></span>
         </div>
         <div class="form-row">
           <label for="bookAuthor">Author</label>
           <input id="bookAuthor" name="bookAuthor" type="text" required />
+          <span class="error" id="book-author-error" aria-live="polite"></span>
         </div>
         <div class="form-row">
           <label for="bookPages">Pages</label>
@@ -34,6 +36,7 @@
             required
             min="1"
           />
+          <span class="error" id="book-pages-error" aria-live="polite"></span>
         </div>
         <div class="form-row">
           <label for="bookRead">Read</label>

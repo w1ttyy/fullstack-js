@@ -221,3 +221,22 @@ dialog>button {
 dialog>button:hover {
     background-color: #f0f0f0;
 }
+
+/* ---------- Validation errors ---------- */
+
+.error {
+    color: #b23a3a;
+    font-size: 0.8rem;
+}
+
+.error:empty {
+    display: none;
+}
+
+.form-row:has(.error:not(:empty)) input {
+    border-color: #b23a3a;
+}
+
+.form-row:has(.error:not(:empty)) input:focus {
+    box-shadow: 0 0 0 3px rgba(178, 58, 58, 0.2);
+}

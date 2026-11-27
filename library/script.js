@@ -91,6 +91,14 @@ function displayBooks() {
 function handleSubmit(e) {
   e.preventDefault();
 
+  const isTitleValid = checkBookTitle();
+  const isAuthorValid = checkBookAuthor();
+  const isPagesValid = checkBookPages();
+
+  if (!(isAuthorValid && isPagesValid && isTitleValid)) {
+    return;
+  }
+
   const title = titleInput.value;
   const author = authorInput.value;
   const pages = Number(pagesInput.value);
@@ -103,6 +111,45 @@ function handleSubmit(e) {
   bookDialog.close();
 }
 
+// FORM VALIDATION
+
+function checkBookTitle() {
+  if (titleInput.validity.valueMissing) {
+    titleError.textContent = "Title is required!";
+    return false;
+  }
+  titleError.textContent = "";
+  return true;
+}
+
+function checkBookAuthor() {
+  if (authorInput.validity.valueMissing) {
+    authorError.textContent = "Author is required!";
+    return false;
+  }
+  authorError.textContent = "";
+  return true;
+}
+
+function checkBookPages() {
+  if (pagesInput.validity.valueMissing) {
+    pagesError.textContent = "Number of pages must be filled!";
+    return false;
+  }
+  if (pagesInput.validity.rangeUnderflow) {
+    pagesError.textContent = "A book must have at least 1 page!";
+    return false;
+  }
+  pagesError.textContent = "";
+  return true;
+}
+
+function clearErrors() {
+  titleError.textContent = "";
+  authorError.textContent = "";
+  pagesError.textContent = "";
+}
+
 const bookForm = document.querySelector(".book-form");
 const bookDialog = document.querySelector("#book-dialog");
 const libraryDiv = document.querySelector(".library");
@@ -110,8 +157,16 @@ const titleInput = document.querySelector("#bookTitle");
 const authorInput = document.querySelector("#bookAuthor");
 const pagesInput = document.querySelector("#bookPages");
 const readInput = document.querySelector("#bookRead");
+const titleError = document.querySelector("#book-title-error");
+const authorError = document.querySelector("#book-author-error");
+const pagesError = document.querySelector("#book-pages-error");
 
 bookForm.addEventListener("submit", handleSubmit);
+
+titleInput.addEventListener("input", checkBookTitle);
+authorInput.addEventListener("input", checkBookAuthor);
+pagesInput.addEventListener("input", checkBookPages);
+bookDialog.addEventListener("close", clearErrors);
 
 addBookToLibrary("The Hobbit", "J.R.R. Tolkien", 295, false);
 addBookToLibrary("1984", "George Orwell", 328, true);
